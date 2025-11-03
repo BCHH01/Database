@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="C:/Users/chenh/OneDrive - 淡江大學/Year 2/Year 2 Sem 2/Database/exercise.db" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="structure browser pragmas query" current="3"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="150"/><column_width id="3" width="3263"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><current_table name="4,6:mainCourse"/><default_encoding codec=""/><browse_table_settings><table schema="main" name="Course" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_"><sort/><column_widths><column index="1" value="106"/><column index="2" value="139"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="Customer_T" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_"><sort/><column_widths><column index="1" value="113"/><column index="2" value="194"/><column index="3" value="163"/><column index="5" value="137"/><column index="6" value="188"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="Faculty" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_"><sort/><column_widths><column index="1" value="111"/><column index="2" value="144"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="Order_T" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_"><sort/><column_widths><column index="1" value="79"/><column index="2" value="113"/><column index="3" value="98"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="Qualified" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_"><sort/><column_widths><column index="1" value="111"/><column index="2" value="106"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="Registration" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_"><sort/><column_widths><column index="1" value="117"/><column index="2" value="114"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="Section" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_"><sort/><column_widths><column index="1" value="114"/><column index="2" value="107"/><column index="3" value="106"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="Student" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_"><sort/><column_widths><column index="1" value="117"/><column index="3" value="63"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table></browse_table_settings></tab_browse><tab_sql><sql name="StudentExample">CREATE TABLE Student
+		(StudentID		NUMBER 		NOT NULL,
+StudentName	VARCHAR2(25),
+		CONSTRAINT Student_PK PRIMARY KEY (StudentID));
+
+CREATE TABLE Faculty
+		(FacultyID		NUMBER 		NOT NULL,
+FacultyName	VARCHAR2(25),
+		CONSTRAINT Faculty_PK PRIMARY KEY (FacultyID));
+
+CREATE TABLE Course
+		(CourseID		CHAR(8)		NOT NULL,
+CourseName		VARCHAR2(15),
+CONSTRAINT Course_PK PRIMARY KEY
+(CourseID));
+
+	CREATE TABLE Section
+		(SectionNo		NUMBER 		NOT NULL,
+		Semester		CHAR(7)		NOT NULL,
+CourseID		CHAR(8),
+		CONSTRAINT Section_PK PRIMARY KEY(SectionNo),
+		CONSTRAINT Section_FK FOREIGN KEY (CourseID)
+REFERENCES Course (CourseID));
+
+CREATE TABLE Qualified
+		(FacultyID		NUMBER 		NOT NULL,
+CourseID		CHAR(8) 		NOT NULL,
+DateQualified 	CHAR(7),
+		CONSTRAINT IsQualified_PK PRIMARY KEY
+(FacultyID, CourseID),
+CONSTRAINT QualifiedFaculty_FK FOREIGN 
+KEY (FacultyID) REFERENCES Faculty 
+(FacultyID),
+CONSTRAINT QualifiedCourse_FK FOREIGN KEY
+(CourseID) REFERENCES Course (CourseID));
+
+CREATE TABLE Registration
+(StudentID 		NUMBER 		NOT NULL,
+SectionNo		NUMBER 		NOT NULL,
+CONSTRAINT IsRegistered_PK PRIMARY KEY (StudentID, SectionNo),
+CONSTRAINT StudentIsRegistered_FK
+FOREIGN KEY(StudentID)
+REFERENCES Student(StudentID),
+CONSTRAINT CourseIsRegistered_FK
+FOREIGN KEY (SectionNo)
+REFERENCES
+Section(SectionNo));</sql><sql name="Fig 1.1">INSERT INTO Student
+VALUES (38214, 'Letersky');
+INSERT INTO Student
+VALUES (54907, 'Altvater');
+INSERT INTO Student
+VALUES (66324, 'Aiken');
+INSERT INTO Student
+VALUES (70542, 'Marra');
+
+INSERT INTO Faculty
+VALUES (2143, 'Birkin');
+INSERT INTO Faculty
+VALUES (3467, 'Berndt');
+INSERT INTO Faculty
+VALUES (4756, 'Collins');
+
+INSERT INTO Course
+VALUES ('ISM 3113', 'Syst Analysis');
+INSERT INTO Course
+VALUES ('ISM 3112', 'Syst Design');
+INSERT INTO Course
+VALUES ('ISM 4212', 'Database');
+INSERT INTO Course
+VALUES ('ISM 4930', 'Networking');
+
+INSERT INTO Qualified
+VALUES (2143, 'ISM 3112', '9/2008');
+INSERT INTO Qualified
+VALUES (2143, 'ISM 3113', '9/2008');
+INSERT INTO Qualified
+VALUES (3467, 'ISM 4212', '9/2015');
+INSERT INTO Qualified
+VALUES (3467, 'ISM 4930', '9/2016');
+INSERT INTO Qualified
+VALUES (4756, 'ISM 3113', '9/2011');
+INSERT INTO Qualified
+VALUES (4756, 'ISM 3112', '9/2011');
+
+INSERT INTO Section
+VALUES (2712, 'I-2018', 'ISM 3113');
+INSERT INTO Section
+VALUES (2713, 'I-2018', 'ISM 3113');
+INSERT INTO Section
+VALUES (2714, 'II-2018', 'ISM 4212');
+INSERT INTO Section
+VALUES (2715, 'II-2018', 'ISM 4930');
+
+INSERT INTO Registration
+VALUES (38214, 2714);
+INSERT INTO Registration
+VALUES (54907, 2714);
+INSERT INTO Registration
+VALUES (54907, 2715);
+INSERT INTO Registration
+VALUES (66324, 2713);</sql><sql name="5-38 a,b.">ALTER TABLE Student
+ADD COLUMN Class VARCHAR(20);
+
+DROP TABLE Registration;</sql><sql name="5-39 a, b, c, d.">INSERT INTO Student (StudentID, StudentName)
+VALUES (65798, 'Lopez');
+
+INSERT INTO Student
+VALUES (65798, 'Lopez', '');
+
+DELETE FROM Student
+WHERE StudentID = 65798 AND StudentName = 'Lopez';
+
+DELETE FROM Student
+WHERE StudentName = 'Lopez';
+
+UPDATE Course
+SET CourseName = 'Introduction to Relational Databases'
+WHERE CourseID = 'ISM 4212' AND CourseName = 'Database';</sql><sql name="5-40 a, b, c.">SELECT StudentID, StudentName
+FROM Student
+WHERE StudentID &lt; 50000;
+
+SELECT FacultyName
+FROM Faculty
+WHERE FacultyID = 4756;
+
+SELECT MIN(SectionNo)
+FROM Section
+WHERE Semester = 'I-2018';</sql><sql name="6-25">SELECT F.FacultyName
+FROM Faculty F
+INNER JOIN Qualified Q ON F.FacultyID = Q.FacultyID
+WHERE Q.CourseID = 'ISM 3113';</sql><sql name="6-26 a, b, c.">SELECT CourseID, CourseName
+FROM Course
+WHERE CourseID LIKE 'ISM%';
+
+SELECT C.CourseID, C.CourseName
+FROM Course C
+INNER JOIN Qualified Q ON C.CourseID = Q.CourseID
+INNER JOIN Faculty F ON Q.FacultyID = F.FacultyID
+WHERE F.FacultyName = 'Berndt';
+
+SELECT S.StudentID, S.StudentName
+FROM STUDENT S
+INNER JOIN Registration R ON S.StudentID = R.StudentID
+INNER JOIN Section SEC ON R.SectionNo = SEC.SectionNo
+WHERE SEC.SectionNo = 2714 AND SEC.CourseID = 'ISM 4212';</sql><sql name="6-29 e">SELECT C.CourseName
+FROM Course C
+INNER JOIN Qualified Q ON C.CourseID = Q.CourseID
+GROUP BY C.CourseName
+HAVING COUNT(DISTINCT Q.FacultyID) &gt;= 2;</sql><current_tab id="6"/></tab_sql></sqlb_project>
